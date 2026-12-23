@@ -30,9 +30,9 @@ jobs:
   indexer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: pkgxdev/pantry
           path: pantry
@@ -40,13 +40,13 @@ jobs:
 
       - uses: pkgxdev/setup@v4
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.WWW_AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.WWW_AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-2
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: public/pkgs
@@ -68,7 +68,7 @@ jobs:
                --distribution-id E15VQ3SI584CSG
                --paths /pkgs /pkgs/ /pkgs/*
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: pkg-index
           path: public/pkgs/index.json
@@ -78,14 +78,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: pkgxdev/setup@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: pkgxdev/pantry
           path: pantry
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: pkg-index
 
@@ -99,7 +99,7 @@ jobs:
               --pantry-path ./pantry \
             > out_index.json
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.WWW_AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.WWW_AWS_SECRET_ACCESS_KEY }}
@@ -116,16 +116,16 @@ jobs:
     needs: indexer
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: pkgxdev/pantry
           fetch-depth: 0  # needed to get git metadata for ordering purposes
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: utils
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: pkg-index
 
