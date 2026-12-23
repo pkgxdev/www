@@ -15,7 +15,7 @@ jobs:
   stars:
     runs-on: ubuntu-latest
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.WWW_AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.WWW_AWS_SECRET_ACCESS_KEY }}
@@ -23,7 +23,7 @@ jobs:
 
       - name: compute total stars
         id: fetch
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             let totalStars = 0;

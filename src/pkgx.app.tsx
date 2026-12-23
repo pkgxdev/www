@@ -1,6 +1,6 @@
 import React from "react";
 import { ThemeProvider } from '@mui/material/styles';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import { Box, Button, Card, CardContent, CssBaseline, Dialog, DialogTitle, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import HeroTypography from './components/HeroTypography';
 import * as ReactDOM from 'react-dom/client';

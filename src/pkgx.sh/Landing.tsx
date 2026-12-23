@@ -1,4 +1,4 @@
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import { Alert, Box, Button, Card, CardContent, ImageList, ImageListItem, Stack, Typography, styled, useMediaQuery, useTheme } from "@mui/material"
 import Terminal, { Dim, Orange, Prompt, Purple } from '../components/Terminal';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';

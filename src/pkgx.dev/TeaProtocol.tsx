@@ -1,7 +1,7 @@
 import React from "react";
 import {
   Container,
-  Grid,
+  GridLegacy as Grid,
   Typography,
   Button,
   Box,

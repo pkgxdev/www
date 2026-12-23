@@ -39,9 +39,9 @@ jobs:
           cfid: E1H6XLDEJ08BJK
           s3id: hub.pkgx.sh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.WWW_AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.WWW_AWS_SECRET_ACCESS_KEY }}
@@ -112,12 +112,12 @@ jobs:
       run:
         working-directory: blog
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.WWW_AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.WWW_AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-2
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pkgxdev/setup@v4
       - run: pkgx hugo
       - run: pkgx hugo deploy
