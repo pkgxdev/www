@@ -1,5 +1,5 @@
 import { ThemeProvider } from '@mui/material/styles';
-import Grid from '@mui/material/Grid2';
+import Grid from '@mui/material/Grid';
 import { Button, CssBaseline, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import * as ReactDOM from 'react-dom/client';
