@@ -118,6 +118,6 @@ jobs:
           aws-secret-access-key: ${{ secrets.WWW_AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-2
       - uses: actions/checkout@v7
-      - uses: pkgxdev/setup@v4
+      - uses: pkgxdev/setup@v5
       - run: pkgx hugo
       - run: pkgx hugo deploy
